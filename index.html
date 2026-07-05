@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Middle Boost — Полный курс (30 уроков)</title>
+    <style>
+        /* ===== ГЛОБАЛЬНЫЙ СТИЛЬ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #0d0d1a;
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== НАВБАР ===== */
+        .navbar {
+            background: #1a1a2e;
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #2a2a44;
+            height: 56px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .navbar .logo {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b6b, #ffa94d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .navbar .logo span {
+            -webkit-text-fill-color: #8888aa;
+            font-weight: 400;
+        }
+        .nav-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .nav-btn {
+            background: #2a2a44;
+            border: none;
+            color: #c0c0e0;
+            padding: 4px 14px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: #4a4a6a;
+            color: #fff;
+        }
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .lesson-counter {
+            color: #8888aa;
+            font-size: 13px;
+            min-width: 70px;
+            text-align: center;
+        }
+        .progress-info {
+            color: #b0b0d0;
+            font-size: 12px;
+            background: #2a2a44;
+            padding: 4px 14px;
+            border-radius: 16px;
+            border: 1px solid #3a3a5a;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+        .main-wrapper {
+            display: flex;
+            height: calc(100vh - 56px);
+        }
+
+        /* ===== ЛЕВАЯ ПАНЕЛЬ ===== */
+        .theory-panel {
+            width: 48%;
+            background: #14142a;
+            padding: 16px 24px;
+            overflow-y: auto;
+            border-right: 2px solid #22223a;
+        }
+        .theory-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+        .theory-panel::-webkit-scrollbar-thumb {
+            background: #3a3a5a;
+            border-radius: 4px;
+        }
+
+        .sprint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .sprint-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .sprint-header .badge {
+            background: #3a3a5a;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            color: #c0c0e0;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: #2a2a44;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+        .progress-bar-fill {
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa94d);
+            border-radius: 4px;
+            transition: width 0.3s;
+            width: 3%;
+        }
+
+        .theory-block {
+            background: #1a1a32;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ffa94d;
+            margin-bottom: 14px;
+        }
+        .theory-block h3 {
+            font-size: 18px;
+            color: #ffa94d;
+            margin-bottom: 10px;
+        }
+        .theory-block h4 {
+            font-size: 15px;
+            color: #e8e8f0;
+            margin: 12px 0 6px 0;
+        }
+        .theory-block p {
+            line-height: 1.8;
+            color: #c8c8e8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .theory-block code {
+            background: #0a0a1a;
+            padding: 2px 10px;
+            border-radius: 4px;
+            color: #ffb86b;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+        }
+        .theory-block .highlight-box {
+            background: #0a0a1a;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #2a2a4a;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: #e2d9b0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .theory-block ul {
+            padding-left: 20px;
+            color: #c8c8e8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .theory-block .example-box {
+            background: #0a0a1a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border-left: 3px solid #4a6a8a;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: #b0c8e8;
+        }
+        .theory-block .important {
+            background: #1a1a2a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+            margin: 8px 0;
+            color: #ffb0b0;
+            font-size: 13px;
+        }
+
+        .task-block {
+            background: #1a1a32;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #2a2a4a;
+            margin-top: 6px;
+        }
+        .task-block .task-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffa94d;
+            margin-bottom: 6px;
+        }
+        .task-block .task-desc {
+            color: #d0d0f0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .task-block .hint-btn {
+            background: transparent;
+            border: 1px dashed #5a5a7a;
+            color: #a0a0d0;
+            padding: 4px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .task-block .hint-btn:hover {
+            background: #2a2a4a;
+            border-color: #ffa94d;
+            color: #fff;
+        }
+        .task-block .hint-text {
+            background: #0a0a1a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 6px;
+            border-left: 3px solid #ffa94d;
+            color: #c8c8e8;
+            font-size: 13px;
+            display: none;
+        }
+
+        /* ===== ПРАВАЯ ПАНЕЛЬ ===== */
+        .editor-panel {
+            width: 52%;
+            background: #0d0d1a;
+            display: flex;
+            flex-direction: column;
+        }
+        .editor-panel .tab-bar {
+            background: #1a1a2e;
+            padding: 4px 16px;
+            border-bottom: 1px solid #2a2a3a;
+            display: flex;
+            gap: 16px;
+        }
+        .editor-panel .tab-bar span {
+            color: #666688;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            cursor: default;
+        }
+        .editor-panel .tab-bar span.active {
+            color: #fff;
+            border-bottom: 2px solid #ffa94d;
+        }
+
+        #sqlEditor {
+            width: 100%;
+            height: 200px;
+            background: #080812;
+            border: none;
+            color: #e8e8f0;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 14px;
+            padding: 14px 18px;
+            resize: none;
+            outline: none;
+            tab-size: 2;
+            line-height: 1.7;
+        }
+        #sqlEditor::placeholder {
+            color: #3a3a5a;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #14142a;
+            border-top: 1px solid #22223a;
+            border-bottom: 1px solid #22223a;
+            flex-wrap: wrap;
+        }
+        .btn-run {
+            background: #ff6b6b;
+            border: none;
+            padding: 6px 22px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 12px rgba(255, 107, 107, 0.25);
+        }
+        .btn-run:hover {
+            background: #ff5252;
+            transform: scale(1.02);
+        }
+        .btn-check {
+            background: #4a8a4a;
+            border: none;
+            padding: 6px 22px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-check:hover {
+            background: #3a7a3a;
+        }
+        .btn-reset {
+            background: transparent;
+            border: 1px solid #4a4a6a;
+            padding: 6px 16px;
+            border-radius: 24px;
+            color: #b0b0d0;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-reset:hover {
+            background: #1a1a3a;
+        }
+        .btn-clear {
+            background: transparent;
+            border: 1px solid #5a3a3a;
+            padding: 6px 16px;
+            border-radius: 24px;
+            color: #d0a0a0;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-clear:hover {
+            background: #2a1a1a;
+        }
+
+        .db-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #6a8a6a;
+            margin-left: auto;
+        }
+        .db-status .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4a8a4a;
+            display: inline-block;
+        }
+        .db-status .dot.error {
+            background: #8a4a4a;
+        }
+
+        #outputArea {
+            flex: 1;
+            background: #06060e;
+            padding: 12px 18px;
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: #8ab08a;
+            white-space: pre-wrap;
+            border-top: 1px solid #1a1a2a;
+            min-height: 100px;
+        }
+        #outputArea.error {
+            color: #ff7a7a;
+        }
+        #outputArea.success {
+            color: #7ddfb0;
+        }
+        #outputArea .result-table {
+            color: #b0d0b0;
+        }
+        #outputArea .result-table .header {
+            color: #ffa94d;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 900px) {
+            .main-wrapper {
+                flex-direction: column;
+                height: auto;
+            }
+            .theory-panel,
+            .editor-panel {
+                width: 100%;
+                height: 50vh;
+            }
+            .editor-panel {
+                height: 60vh;
+            }
+            #sqlEditor {
+                height: 140px;
+            }
+            .navbar {
+                height: auto;
+                padding: 8px 12px;
+            }
+            .nav-controls {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== НАВБАР ===== -->
+    <header class="navbar">
+        <div class="logo">SQL<span>Middle</span></div>
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" onclick="prevLesson()">◀</button>
+            <span class="lesson-counter" id="lessonCounter">1 / 30</span>
+            <button class="nav-btn" id="nextBtn" onclick="nextLesson()">▶</button>
+        </div>
+        <div class="progress-info" id="progressInfo">Урок 1 из 30</div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕЙНЕР ===== -->
+    <div class="main-wrapper">
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ -->
+        <section class="theory-panel" id="theoryPanel"></section>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ -->
+        <section class="editor-panel">
+            <div class="tab-bar">
+                <span class="active">📝 Редактор SQL</span>
+                <span>📊 Результат</span>
+            </div>
+            <textarea id="sqlEditor" spellcheck="false" placeholder="Напишите ваш SQL-запрос здесь..."></textarea>
+            <div class="action-bar">
+                <button class="btn-run" onclick="runSQL()">▶ Выполнить</button>
+                <button class="btn-check" onclick="checkAnswer()">✓ Проверить</button>
+                <button class="btn-reset" onclick="resetDB()">↺ Сброс БД</button>
+                <button class="btn-clear" onclick="clearEditor()">✕ Очистить</button>
+                <div class="db-status">
+                    <span class="dot" id="dbDot"></span>
+                    <span id="dbStatusText">Загрузка...</span>
+                </div>
+            </div>
+            <div id="outputArea">⏳ База данных загружается... Подождите 3-5 секунд.</div>
+        </section>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. ДАННЫЕ ПО УРОКАМ (С ПОДРОБНОЙ ТЕОРИЕЙ)
+        // ============================================================
+        const LESSONS = [];
+
+        // ===== УРОК 1: Введение в оконные функции =====
+        LESSONS[0] = {
+            title: 'Что такое оконные функции?',
+            badge: 'введение',
+            theory: `
+                <h3>📚 Что такое оконные функции?</h3>
+                <p>Оконные функции (Window Functions) — это мощный инструмент SQL, который позволяет выполнять вычисления <strong>по набору строк, связанных с текущей строкой</strong>, но при этом <strong>не сворачивать результат</strong> в одну строку (как GROUP BY).</p>
+
+                <h4>🎯 Зачем они нужны?</h4>
+                <ul>
+                    <li><strong>Ранжирование</strong> — присвоить номер каждой строке (топ-N, рейтинги)</li>
+                    <li><strong>Накопительные итоги</strong> — кумулятивная сумма, скользящее среднее</li>
+                    <li><strong>Сравнение строк</strong> — разница с предыдущей/следующей строкой</li>
+                    <li><strong>Анализ временных рядов</strong> — тренды, приросты, медианы</li>
+                </ul>
+
+                <h4>🧩 Базовая структура</h4>
+                <div class="highlight-box">SELECT
+        столбец,
+        ФУНКЦИЯ() OVER(
+            PARTITION BY поле_для_группировки
+            ORDER BY поле_для_сортировки
+            ROWS/RANGE BETWEEN ... AND ...
+        ) AS новое_поле
+        FROM таблица;</div>
+
+                <h4>🔑 Ключевые элементы:</h4>
+                <ul>
+                    <li><code>PARTITION BY</code> — делит данные на группы (как GROUP BY, но без свёртки)</li>
+                    <li><code>ORDER BY</code> — задаёт порядок строк внутри группы</li>
+                    <li><code>ROWS / RANGE</code> — определяет "рамку окна" (какие строки включить)</li>
+                    <li><code>UNBOUNDED PRECEDING</code> — все строки от начала группы</li>
+                    <li><code>CURRENT ROW</code> — только текущая строка</li>
+                    <li><code>BETWEEN ... AND ...</code> — диапазон строк</li>
+                </ul>
+
+                <div class="important">⚠️ Важно: Оконные функции выполняются <strong>после</strong> WHERE, GROUP BY и HAVING, но <strong>до</strong> ORDER BY.</div>
+
+                <h4>📊 Самые популярные оконные функции:</h4>
+                <ul>
+                    <li><code>ROW_NUMBER()</code> — уникальный номер строки (1,2,3...)</li>
+                    <li><code>RANK()</code> — ранг с пропусками (1,2,2,4...)</li>
+                    <li><code>DENSE_RANK()</code> — ранг без пропусков (1,2,2,3...)</li>
+                    <li><code>LAG()</code> — значение из предыдущей строки</li>
+                    <li><code>LEAD()</code> — значение из следующей строки</li>
+                    <li><code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code> — агрегации в окне</li>
+                    <li><code>FIRST_VALUE()</code>, <code>LAST_VALUE()</code> — первое/последнее значение в окне</li>
+                    <li><code>NTILE(N)</code> — разбивает на N примерно равных групп</li>
+                </ul>
+
+                <h4>💡 Простой пример:</h4>
+                <div class="example-box">-- Накопительная сумма покупок по каждому пользователю
+        SELECT user_id, trx_date, amount,
+               SUM(amount) OVER(PARTITION BY user_id ORDER BY trx_date) AS cum_sum
+        FROM transactions;</div>
+                <p>Здесь для каждого пользователя (<code>PARTITION BY user_id</code>) сумма <code>amount</code> накапливается по дате (<code>ORDER BY trx_date</code>).</p>
+            `,
+            task: 'Напишите запрос, который для каждого пользователя показывает накопительную сумму его покупок. Выведите user_id, trx_date, amount и cum_sum.',
+            hint: 'Используйте SUM(amount) OVER(PARTITION BY user_id ORDER BY trx_date ROWS UNBOUNDED PRECEDING)',
+            expected: 'SELECT user_id, trx_date, amount, SUM(amount) OVER(PARTITION BY user_id ORDER BY trx_date ROWS UNBOUNDED PRECEDING) AS cum_sum FROM transactions ORDER BY user_id, trx_date;'
+        };
+
+        // ===== УРОК 2: LAG и LEAD =====
+        LESSONS[1] = {
+            title: 'LAG() и LEAD() — доступ к соседним строкам',
+            badge: 'соседние строки',
+            theory: `
+                <h3>📚 LAG() и LEAD()</h3>
+                <p><code>LAG()</code> обращается к значению из <strong>предыдущей</strong> строки, а <code>LEAD()</code> — из <strong>следующей</strong>. Это позволяет сравнивать текущую строку с соседними.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Анализ интервалов</strong> — сколько дней прошло между покупками</li>
+                    <li><strong>Сравнение с предыдущим периодом</strong> — рост/падение продаж</li>
+                    <li><strong>Поиск пропусков</strong> — gaps в данных (пропущенные дни)</li>
+                    <li><strong>Анализ воронки</strong> — переходы между этапами</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">LAG(поле, смещение, значение_по_умолчанию) OVER(PARTITION BY ... ORDER BY ...)</div>
+                <ul>
+                    <li><code>поле</code> — что показываем</li>
+                    <li><code>смещение</code> — на сколько строк отступаем (по умолчанию 1)</li>
+                    <li><code>значение_по_умолчанию</code> — что выводить, если строки нет (например, 0 или 'Нет')</li>
+                </ul>
+
+                <h4>💡 Примеры:</h4>
+                <div class="example-box">-- Предыдущая покупка каждого пользователя
+        SELECT user_id, trx_date,
+               LAG(trx_date) OVER(PARTITION BY user_id ORDER BY trx_date) AS prev_trx
+        FROM transactions;</div>
+
+                <div class="example-box">-- Разница в днях между покупками
+        SELECT user_id, trx_date,
+               LAG(trx_date) OVER(PARTITION BY user_id ORDER BY trx_date) AS prev_trx,
+               COALESCE(
+                   (JULIANDAY(trx_date) - JULIANDAY(LAG(trx_date) OVER(PARTITION BY user_id ORDER BY trx_date))),
+                   0
+               ) AS days_diff
+        FROM transactions;</div>
+
+                <div class="important">💡 <code>COALESCE</code> заменяет NULL на 0 — для первых покупок, где нет предыдущей строки.</div>
+            `,
+            task: 'Для каждой покупки выведите дату предыдущей покупки этого же пользователя. Если покупка первая — покажите NULL.',
+            hint: 'Используйте LAG(trx_date) OVER(PARTITION BY user_id ORDER BY trx_date)',
+            expected: 'SELECT user_id, trx_date, LAG(trx_date) OVER(PARTITION BY user_id ORDER BY trx_date) AS prev_trx FROM transactions ORDER BY user_id, trx_date;'
+        };
+
+        // ===== УРОК 3: RANK и DENSE_RANK =====
+        LESSONS[2] = {
+            title: 'RANK() и DENSE_RANK() — ранжирование',
+            badge: 'ранжирование',
+            theory: `
+                <h3>📚 RANK() и DENSE_RANK()</h3>
+                <p>Эти функции присваивают <strong>порядковый номер (ранг)</strong> каждой строке внутри группы, основываясь на порядке сортировки.</p>
+
+                <h4>🔑 Разница между RANK и DENSE_RANK:</h4>
+                <ul>
+                    <li><code>RANK()</code> — если есть одинаковые значения, они получают ОДИНАКОВЫЙ ранг, но следующие ранги <strong>пропускаются</strong>. Пример: 1, 2, 2, 4</li>
+                    <li><code>DENSE_RANK()</code> — одинаковые значения получают ОДИНАКОВЫЙ ранг, но следующие ранги <strong>НЕ пропускаются</strong>. Пример: 1, 2, 2, 3</li>
+                </ul>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Топ-N</strong> — лучшие 3 товара, лучшие 5 клиентов</li>
+                    <li><strong>Рейтинги</strong> — игровые таблицы лидеров</li>
+                    <li><strong>Приоритеты</strong> — распределение задач по важности</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">RANK() OVER(PARTITION BY группа ORDER BY поле DESC/ASC)</div>
+
+                <h4>💡 Пример — топ-2 категории по тратам:</h4>
+                <div class="example-box">WITH user_category_spent AS (
+            SELECT user_id, category, SUM(amount) AS total_spent
+            FROM transactions
+            GROUP BY user_id, category
+        ),
+        ranked AS (
+            SELECT user_id, category, total_spent,
+                   RANK() OVER(PARTITION BY user_id ORDER BY total_spent DESC) AS rnk
+            FROM user_category_spent
+        )
+        SELECT user_id, category, total_spent
+        FROM ranked
+        WHERE rnk <= 2
+        ORDER BY user_id, rnk;</div>
+
+                <div class="important">💡 <code>WITH</code> (CTE) — это временная таблица, которая существует только в рамках запроса. Упрощает чтение и структурирование сложных запросов.</div>
+            `,
+            task: 'Выведите топ-2 категории по сумме трат для каждого пользователя. Используйте RANK().',
+            hint: 'Сначала сделайте GROUP BY user_id, category с SUM(amount), затем оберните в CTE и примените RANK(). В конце оставьте только rnk <= 2.',
+            expected: 'WITH user_category_spent AS (SELECT user_id, category, SUM(amount) AS total_spent FROM transactions GROUP BY user_id, category), ranked AS (SELECT user_id, category, total_spent, RANK() OVER(PARTITION BY user_id ORDER BY total_spent DESC) AS rnk FROM user_category_spent) SELECT user_id, category, total_spent FROM ranked WHERE rnk <= 2 ORDER BY user_id, rnk;'
+        };
+
+        // ===== УРОК 4: Скользящее среднее =====
+        LESSONS[3] = {
+            title: 'Скользящее среднее (Moving Average)',
+            badge: 'скользящее среднее',
+            theory: `
+                <h3>📚 Скользящее среднее</h3>
+                <p>Скользящее среднее (Moving Average) — это метод сглаживания временных рядов, который показывает <strong>тренд</strong> без шума отдельных выбросов.</p>
+
+                <h4>🎯 Зачем нужно:</h4>
+                <ul>
+                    <li><strong>Сглаживание графиков</strong> — убрать дневные колебания</li>
+                    <li><strong>Прогнозирование</strong> — простая модель для предсказания</li>
+                    <li><strong>Анализ трендов</strong> — растут ли продажи в целом</li>
+                </ul>
+
+                <h4>🧩 Рамки окна (Window Frame):</h4>
+                <p>Рамка определяет, <strong>какие строки включить</strong> в вычисление.</p>
+                <div class="highlight-box">ROWS BETWEEN N PRECEDING AND M FOLLOWING</div>
+                <ul>
+                    <li><code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> — текущая + 2 предыдущие</li>
+                    <li><code>ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING</code> — предыдущая + текущая + следующая</li>
+                    <li><code>ROWS UNBOUNDED PRECEDING</code> — все строки от начала группы</li>
+                    <li><code>ROWS UNBOUNDED FOLLOWING</code> — все строки до конца группы</li>
+                </ul>
+
+                <h4>💡 Пример — среднее за 3 дня:</h4>
+                <div class="example-box">SELECT user_id, trx_date, amount,
+               AVG(amount) OVER(PARTITION BY user_id ORDER BY trx_date
+                   ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS moving_avg_2
+        FROM transactions;</div>
+
+                <div class="important">💡 <strong>Важно:</strong> Для первых строк, где нет 2 предыдущих, среднее считается только по доступным строкам.</div>
+            `,
+            task: 'Рассчитайте скользящее среднее суммы покупки за последние 2 покупки (включая текущую) для каждого пользователя.',
+            hint: 'Используйте AVG(amount) OVER(PARTITION BY user_id ORDER BY trx_date ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)',
+            expected: 'SELECT user_id, trx_date, amount, AVG(amount) OVER(PARTITION BY user_id ORDER BY trx_date ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS moving_avg_2 FROM transactions ORDER BY user_id, trx_date;'
+        };
+
+        // ===== УРОК 5: FIRST_VALUE и LAST_VALUE =====
+        LESSONS[4] = {
+            title: 'FIRST_VALUE() и LAST_VALUE()',
+            badge: 'первый/последний',
+            theory: `
+                <h3>📚 FIRST_VALUE и LAST_VALUE</h3>
+                <p>Эти функции возвращают <strong>первое</strong> и <strong>последнее</strong> значение в рамках окна.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Сравнение с началом/концом</strong> — насколько выросла сумма с первой покупки</li>
+                    <li><strong>Анализ аномалий</strong> — первая и последняя цена в периоде</li>
+                    <li><strong>Отчёты "сегодня vs первый день"</strong></li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">FIRST_VALUE(поле) OVER(PARTITION BY ... ORDER BY ...)</div>
+                <p><code>LAST_VALUE</code> работает так же, но возвращает последнее значение.</p>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT user_id, trx_date, amount,
+               FIRST_VALUE(amount) OVER(PARTITION BY user_id ORDER BY trx_date) AS first_purchase,
+               amount - FIRST_VALUE(amount) OVER(PARTITION BY user_id ORDER BY trx_date) AS diff_from_first
+        FROM transactions;</div>
+
+                <div class="important">⚠️ <code>LAST_VALUE</code> по умолчанию работает до текущей строки. Чтобы получить последнюю в группе, нужно указать рамку: <code>ROWS UNBOUNDED FOLLOWING</code>.</div>
+            `,
+            task: 'Для каждой покупки выведите сумму первой покупки этого пользователя и разницу между текущей и первой.',
+            hint: 'Используйте FIRST_VALUE(amount) OVER(PARTITION BY user_id ORDER BY trx_date)',
+            expected: 'SELECT user_id, trx_date, amount, FIRST_VALUE(amount) OVER(PARTITION BY user_id ORDER BY trx_date) AS first_purchase, amount - FIRST_VALUE(amount) OVER(PARTITION BY user_id ORDER BY trx_date) AS diff_from_first FROM transactions ORDER BY user_id, trx_date;'
+        };
+
+        // ===== УРОК 6: NTILE =====
+        LESSONS[5] = {
+            title: 'NTILE() — распределение по корзинам',
+            badge: 'корзины',
+            theory: `
+                <h3>📚 NTILE()</h3>
+                <p><code>NTILE(N)</code> разбивает строки на <strong>N примерно равных групп (корзин)</strong>. Это полезно для создания квантилей, децилей или перцентилей.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Квартили, децили</strong> — разделение клиентов на группы по доходам</li>
+                    <li><strong>ABC-анализ</strong> — 20% товаров дают 80% выручки</li>
+                    <li><strong>Кластеризация</strong> — разбивка на N групп для дальнейшего анализа</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">NTILE(4) OVER(ORDER BY amount DESC) AS quartile</div>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT user_id, amount,
+               NTILE(4) OVER(ORDER BY amount DESC) AS quartile
+        FROM transactions
+        ORDER BY amount DESC;</div>
+
+                <div class="important">💡 <strong>Важно:</strong> NTILE всегда старается сделать группы максимально равными. Если число строк не делится на N, первые группы будут на 1 больше.</div>
+            `,
+            task: 'Разбейте все транзакции на 4 группы (квартили) по сумме чека. Выведите user_id, amount и номер квартиля.',
+            hint: 'Используйте NTILE(4) OVER(ORDER BY amount DESC)',
+            expected: 'SELECT user_id, amount, NTILE(4) OVER(ORDER BY amount DESC) AS quartile FROM transactions ORDER BY amount DESC;'
+        };
+
+        // ===== УРОК 7: GROUP BY и агрегация =====
+        LESSONS[6] = {
+            title: 'GROUP BY — группировка данных',
+            badge: 'агрегация',
+            theory: `
+                <h3>📚 GROUP BY</h3>
+                <p><code>GROUP BY</code> — это основа аналитики. Он группирует строки с одинаковыми значениями и позволяет выполнять <strong>агрегатные функции</strong> (SUM, AVG, COUNT, MIN, MAX).</p>
+
+                <h4>🔑 Ключевые агрегатные функции:</h4>
+                <ul>
+                    <li><code>SUM()</code> — сумма</li>
+                    <li><code>AVG()</code> — среднее арифметическое</li>
+                    <li><code>COUNT()</code> — количество строк</li>
+                    <li><code>COUNT(DISTINCT)</code> — количество уникальных значений</li>
+                    <li><code>MIN()</code> — минимальное значение</li>
+                    <li><code>MAX()</code> — максимальное значение</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT поле_для_группировки, АГРЕГАТНАЯ_ФУНКЦИЯ(поле)
+        FROM таблица
+        WHERE условие
+        GROUP BY поле_для_группировки
+        HAVING условие_после_группировки;</div>
+
+                <h4>💡 Пример — сумма покупок по пользователям:</h4>
+                <div class="example-box">SELECT user_id, SUM(amount) AS total_spent
+        FROM transactions
+        GROUP BY user_id
+        ORDER BY total_spent DESC;</div>
+
+                <div class="important">⚠️ <strong>Важно:</strong> В SELECT после GROUP BY можно использовать только поля, которые указаны в GROUP BY, или агрегатные функции.</div>
+            `,
+            task: 'Посчитайте общую сумму покупок для каждого пользователя. Выведите user_id и total_spent, отсортировав по убыванию суммы.',
+            hint: 'Используйте GROUP BY user_id с SUM(amount) и ORDER BY total_spent DESC',
+            expected: 'SELECT user_id, SUM(amount) AS total_spent FROM transactions GROUP BY user_id ORDER BY total_spent DESC;'
+        };
+
+        // ===== УРОК 8: HAVING — фильтрация групп =====
+        LESSONS[7] = {
+            title: 'HAVING — фильтрация после группировки',
+            badge: 'HAVING',
+            theory: `
+                <h3>📚 HAVING</h3>
+                <p><code>HAVING</code> — это как <code>WHERE</code>, но для <strong>групп</strong>. Он фильтрует результаты <strong>после</strong> применения GROUP BY.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Отбор групп по агрегатам</strong> — оставить только пользователей с суммой > 1000</li>
+                    <li><strong>Поиск аномалий</strong> — группы с количеством записей больше N</li>
+                    <li><strong>Анализ сегментов</strong> — только активные пользователи (средний чек > X)</li>
+                </ul>
+
+                <h4>🧩 Разница WHERE и HAVING:</h4>
+                <ul>
+                    <li><code>WHERE</code> — фильтрует строки <strong>до</strong> группировки (быстрее)</li>
+                    <li><code>HAVING</code> — фильтрует группы <strong>после</strong> группировки (медленнее, но мощнее)</li>
+                </ul>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT user_id, SUM(amount) AS total_spent
+        FROM transactions
+        GROUP BY user_id
+        HAVING SUM(amount) > 1000
+        ORDER BY total_spent DESC;</div>
+
+                <div class="important">💡 <strong>Порядок выполнения:</strong> WHERE → GROUP BY → HAVING → SELECT → ORDER BY</div>
+            `,
+            task: 'Найдите пользователей, у которых общая сумма покупок превышает 1000. Выведите user_id и total_spent.',
+            hint: 'Используйте GROUP BY user_id и HAVING SUM(amount) > 1000',
+            expected: 'SELECT user_id, SUM(amount) AS total_spent FROM transactions GROUP BY user_id HAVING SUM(amount) > 1000 ORDER BY total_spent DESC;'
+        };
+
+        // ===== УРОК 9: COUNT и COUNT(DISTINCT) =====
+        LESSONS[8] = {
+            title: 'COUNT() и COUNT(DISTINCT)',
+            badge: 'COUNT',
+            theory: `
+                <h3>📚 COUNT и COUNT(DISTINCT)</h3>
+                <p><code>COUNT()</code> считает количество строк. <code>COUNT(DISTINCT)</code> считает количество <strong>уникальных</strong> значений.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Количество покупок</strong> — сколько раз покупали в каждой категории</li>
+                    <li><strong>Уникальные пользователи</strong> — сколько разных людей что-то купили</li>
+                    <li><strong>Анализ повторяемости</strong> — сколько уникальных категорий купил пользователь</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT category,
+               COUNT(*) AS total_purchases,
+               COUNT(DISTINCT user_id) AS unique_users
+        FROM transactions
+        GROUP BY category;</div>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT category,
+               COUNT(*) AS purchases,
+               COUNT(DISTINCT user_id) AS unique_customers
+        FROM transactions
+        GROUP BY category
+        ORDER BY purchases DESC;</div>
+
+                <div class="important">💡 <code>COUNT(*)</code> считает все строки, включая NULL. <code>COUNT(поле)</code> не считает NULL.</div>
+            `,
+            task: 'Для каждой категории посчитайте: общее количество покупок и количество уникальных пользователей, совершивших покупки в этой категории.',
+            hint: 'Используйте COUNT(*) и COUNT(DISTINCT user_id) с GROUP BY category',
+            expected: 'SELECT category, COUNT(*) AS purchases, COUNT(DISTINCT user_id) AS unique_customers FROM transactions GROUP BY category ORDER BY purchases DESC;'
+        };
+
+        // ===== УРОК 10: MIN, MAX, AVG =====
+        LESSONS[9] = {
+            title: 'MIN, MAX, AVG — минимум, максимум, среднее',
+            badge: 'агрегация',
+            theory: `
+                <h3>📚 MIN, MAX, AVG</h3>
+                <p>Эти функции вычисляют <strong>минимум</strong>, <strong>максимум</strong> и <strong>среднее арифметическое</strong> в группе.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Анализ распределения</strong> — какие суммы минимальные и максимальные</li>
+                    <li><strong>Средние значения</strong> — средний чек по категориям</li>
+                    <li><strong>Поиск выбросов</strong> — транзакции, сильно отличающиеся от среднего</li>
+                </ul>
+
+                <h4>💡 Пример — статистика по категориям:</h4>
+                <div class="example-box">SELECT category,
+               MIN(amount) AS min_amount,
+               MAX(amount) AS max_amount,
+               AVG(amount) AS avg_amount
+        FROM transactions
+        GROUP BY category
+        ORDER BY avg_amount DESC;</div>
+
+                <div class="important">💡 <code>AVG()</code> игнорирует NULL. Если нужно учитывать NULL как 0 — используйте <code>COALESCE</code>.</div>
+            `,
+            task: 'Для каждой категории выведите: минимальную сумму покупки, максимальную сумму покупки и среднюю сумму покупки.',
+            hint: 'Используйте MIN(amount), MAX(amount), AVG(amount) с GROUP BY category',
+            expected: 'SELECT category, MIN(amount) AS min_amount, MAX(amount) AS max_amount, AVG(amount) AS avg_amount FROM transactions GROUP BY category ORDER BY category;'
+        };
+
+        // ===== УРОК 11: INNER JOIN =====
+        LESSONS[10] = {
+            title: 'INNER JOIN — соединение таблиц',
+            badge: 'JOIN',
+            theory: `
+                <h3>📚 INNER JOIN</h3>
+                <p><code>JOIN</code> (или <code>INNER JOIN</code>) объединяет данные из двух таблиц по <strong>общему ключу</strong>.</p>
+
+                <h4>🎯 Зачем нужны JOIN:</h4>
+                <ul>
+                    <li><strong>Обогащение данных</strong> — добавить имя пользователя к его покупкам</li>
+                    <li><strong>Связывание фактов и справочников</strong> — транзакции + пользователи</li>
+                    <li><strong>Построение витрин</strong> — объединение нескольких источников</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT поля
+        FROM таблица1
+        JOIN таблица2 ON таблица1.ключ = таблица2.ключ
+        WHERE условия;</div>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT u.user_name, t.amount, t.category, t.trx_date
+        FROM users u
+        JOIN transactions t ON u.user_id = t.user_id
+        ORDER BY t.trx_date DESC;</div>
+
+                <div class="important">💡 <strong>Важно:</strong> INNER JOIN возвращает только те строки, где есть совпадение в обеих таблицах. Если у пользователя нет покупок — он не попадёт в результат.</div>
+            `,
+            task: 'Выведите имя пользователя, дату покупки, сумму и категорию для всех транзакций. Используйте JOIN.',
+            hint: 'JOIN users ON transactions.user_id = users.user_id',
+            expected: 'SELECT u.user_name, t.trx_date, t.amount, t.category FROM transactions t JOIN users u ON t.user_id = u.user_id ORDER BY t.trx_date;'
+        };
+
+        // ===== УРОК 12: LEFT JOIN =====
+        LESSONS[11] = {
+            title: 'LEFT JOIN — все строки из левой таблицы',
+            badge: 'LEFT JOIN',
+            theory: `
+                <h3>📚 LEFT JOIN</h3>
+                <p><code>LEFT JOIN</code> возвращает <strong>все строки из левой таблицы</strong> (первой в запросе), даже если нет совпадений в правой. Где нет совпадений — будет <code>NULL</code>.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Все пользователи и их покупки</strong> — даже если не покупали</li>
+                    <li><strong>Поиск "пустых" записей</strong> — пользователи без покупок</li>
+                    <li><strong>Заполнение отсутствующих данных</strong> — замена NULL на значения по умолчанию</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT поля
+        FROM таблица_слева
+        LEFT JOIN таблица_справа ON условие
+        WHERE условия;</div>
+
+                <h4>💡 Пример — все пользователи и их покупки:</h4>
+                <div class="example-box">SELECT u.user_name, t.trx_date, t.amount, t.category
+        FROM users u
+        LEFT JOIN transactions t ON u.user_id = t.user_id
+        ORDER BY u.user_name;</div>
+
+                <div class="important">💡 LEFT JOIN часто используют, чтобы найти <strong>неактивных пользователей</strong> — тех, у кого нет покупок.</div>
+            `,
+            task: 'Выведите всех пользователей и их покупки. Если у пользователя нет покупок, покажите NULL в полях покупок.',
+            hint: 'Используйте LEFT JOIN transactions ON users.user_id = transactions.user_id',
+            expected: 'SELECT u.user_name, t.trx_date, t.amount, t.category FROM users u LEFT JOIN transactions t ON u.user_id = t.user_id ORDER BY u.user_name;'
+        };
+
+        // ===== УРОК 13: LIKE — поиск по шаблону =====
+        LESSONS[12] = {
+            title: 'LIKE — поиск по шаблону',
+            badge: 'строки',
+            theory: `
+                <h3>📚 LIKE</h3>
+                <p><code>LIKE</code> позволяет искать строки по <strong>шаблону</strong> с использованием специальных символов:</p>
+                <ul>
+                    <li><code>%</code> — любое количество символов (включая 0)</li>
+                    <li><code>_</code> — ровно один любой символ</li>
+                </ul>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Поиск по имени</strong> — все пользователи с именем, начинающимся на "A"</li>
+                    <li><strong>Проверка формата</strong> — email, телефон, дата</li>
+                    <li><strong>Очистка данных</strong> — найти все записи с мусором</li>
+                </ul>
+
+                <h4>💡 Примеры:</h4>
+                <div class="example-box">-- Начинается на 'A'
+        SELECT * FROM users WHERE user_name LIKE 'A%';
+        -- Заканчивается на 'e'
+        SELECT * FROM users WHERE user_name LIKE '%e';
+        -- Содержит 'li'
+        SELECT * FROM users WHERE user_name LIKE '%li%';
+        -- Имя из 5 букв, начинается на 'A'
+        SELECT * FROM users WHERE user_name LIKE 'A____';</div>
+
+                <div class="important">💡 В SQLite LIKE <strong>регистрозависимый</strong> (по умолчанию). Для регистронезависимого поиска используйте <code>LIKE</code> с <code>COLLATE NOCASE</code> или <code>UPPER()</code>.</div>
+            `,
+            task: 'Найдите всех пользователей, чьё имя начинается на букву "A". Выведите все поля.',
+            hint: "Используйте WHERE user_name LIKE 'A%'",
+            expected: "SELECT * FROM users WHERE user_name LIKE 'A%';"
+        };
+
+        // ===== УРОК 14: ORDER BY и LIMIT =====
+        LESSONS[13] = {
+            title: 'ORDER BY и LIMIT — сортировка и ограничение',
+            badge: 'сортировка',
+            theory: `
+                <h3>📚 ORDER BY и LIMIT</h3>
+                <p><code>ORDER BY</code> сортирует результат по одному или нескольким полям. <code>LIMIT</code> ограничивает количество строк.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Топ-N</strong> — самые дорогие покупки, лучшие клиенты</li>
+                    <li><strong>Выборка последних записей</strong> — последние 10 покупок</li>
+                    <li><strong>Пагинация</strong> — страницы с данными</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT поля
+        FROM таблица
+        WHERE условие
+        ORDER BY поле1 ASC|DESC, поле2 ASC|DESC
+        LIMIT количество
+        OFFSET смещение;</div>
+
+                <h4>💡 Примеры:</h4>
+                <div class="example-box">-- Топ-3 самых дорогих покупки
+        SELECT * FROM transactions ORDER BY amount DESC LIMIT 3;
+        -- Топ-3, пропуская первые 2 (страница 2)
+        SELECT * FROM transactions ORDER BY amount DESC LIMIT 3 OFFSET 2;</div>
+
+                <div class="important">💡 <code>OFFSET</code> используется для пагинации. <code>LIMIT 10 OFFSET 20</code> — строки 21-30.</div>
+            `,
+            task: 'Выведите топ-3 самых дорогих покупки (все поля). Отсортируйте по убыванию суммы.',
+            hint: 'Используйте ORDER BY amount DESC LIMIT 3',
+            expected: 'SELECT * FROM transactions ORDER BY amount DESC LIMIT 3;'
+        };
+
+        // ===== УРОК 15: JSON — извлечение полей =====
+        LESSONS[14] = {
+            title: 'JSON — извлечение полей (->>)',
+            badge: 'JSON',
+            theory: `
+                <h3>📚 Работа с JSON</h3>
+                <p>В современных БД (PostgreSQL, SQLite 3.38+) есть поддержка JSON. Оператор <code>->></code> извлекает значение поля как <strong>текст</strong>.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Логи поведения</strong> — с логами в JSON</li>
+                    <li><strong>Полуструктурированные данные</strong> — API-ответы, настройки</li>
+                    <li><strong>Гибкая схема</strong> — когда структура данных меняется</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT json_поле->>'ключ' AS новое_поле
+        FROM таблица
+        WHERE json_поле->>'ключ' = 'значение';</div>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT event_data->>'page' AS page,
+               event_data->>'utm' AS utm_source
+        FROM user_behavior_log;</div>
+
+                <div class="important">💡 <code>->></code> возвращает текст. Если нужно число — используйте <code>CAST</code>: <code>(json_поле->>'items')::INT</code>.</div>
+            `,
+            task: 'Извлеките поле "page" и "utm" из JSON-данных в таблице user_behavior_log. Выведите оба поля.',
+            hint: "Используйте event_data->>'page' и event_data->>'utm'",
+            expected: "SELECT event_data->>'page' AS page, event_data->>'utm' AS utm_source FROM user_behavior_log;"
+        };
+
+        // ===== УРОК 16: JSON — фильтрация =====
+        LESSONS[15] = {
+            title: 'JSON — фильтрация по полям',
+            badge: 'JSON',
+            theory: `
+                <h3>📚 Фильтрация по JSON</h3>
+                <p>Можно использовать <code>WHERE</code> для фильтрации по значениям внутри JSON.</p>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT * FROM user_behavior_log
+        WHERE event_data->>'page' = '/cart'
+        AND (event_data->>'items')::INT > 2;</div>
+
+                <div class="important">💡 Всегда используйте <code>->></code> для сравнения, и приводите к нужному типу (<code>::INT</code>, <code>::REAL</code>).</div>
+            `,
+            task: 'Найдите все события, где страница = "/cart" и количество товаров (items) больше 2.',
+            hint: "WHERE event_data->>'page' = '/cart' AND (event_data->>'items')::INT > 2",
+            expected: "SELECT * FROM user_behavior_log WHERE event_data->>'page' = '/cart' AND (event_data->>'items')::INT > 2;"
+        };
+
+        // ===== УРОК 17: JSON — группировка =====
+        LESSONS[16] = {
+            title: 'JSON — группировка по полям',
+            badge: 'JSON',
+            theory: `
+                <h3>📚 Группировка по JSON-полям</h3>
+                <p>Можно группировать по извлечённым из JSON полям, строить отчёты и воронки.</p>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT event_data->>'page' AS page,
+               COUNT(*) AS events
+        FROM user_behavior_log
+        GROUP BY page
+        ORDER BY events DESC;</div>
+            `,
+            task: 'Посчитайте количество событий по каждому типу страницы. Используйте группировку по полю "page".',
+            hint: "GROUP BY event_data->>'page'",
+            expected: "SELECT event_data->>'page' AS page, COUNT(*) AS events FROM user_behavior_log GROUP BY page ORDER BY events DESC;"
+        };
+
+        // ===== УРОК 18: COALESCE =====
+        LESSONS[17] = {
+            title: 'COALESCE — значение по умолчанию',
+            badge: 'функции',
+            theory: `
+                <h3>📚 COALESCE</h3>
+                <p><code>COALESCE</code> возвращает <strong>первое не-NULL значение</strong> из списка. Идеально для замены NULL на дефолтные значения.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Замена NULL в отчётах</strong> — вместо пустоты выводить 0 или "Нет"</li>
+                    <li><strong>Обработка пропусков</strong> — заполнение отсутствующих JSON-полей</li>
+                    <li><strong>Безопасные вычисления</strong> — чтобы не было ошибок с NULL</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">COALESCE(поле, значение_по_умолчанию, ещё_значение)</div>
+
+                <h4>💡 Примеры:</h4>
+                <div class="example-box">-- Замена NULL в utm
+        SELECT COALESCE(event_data->>'utm', 'organic') AS utm_source
+        FROM user_behavior_log;
+        -- Замена NULL при делении
+        SELECT amount / COALESCE(quantity, 1) FROM transactions;</div>
+
+                <div class="important">💡 <code>COALESCE</code> работает с любыми типами данных. Можно указать несколько значений — вернёт первое не-NULL.</div>
+            `,
+            task: 'Извлеките поле "utm" из JSON. Если его нет — выведите "organic".',
+            hint: "COALESCE(event_data->>'utm', 'organic')",
+            expected: "SELECT COALESCE(event_data->>'utm', 'organic') AS utm_source FROM user_behavior_log;"
+        };
+
+        // ===== УРОК 19: Подзапросы =====
+        LESSONS[18] = {
+            title: 'Подзапросы в WHERE',
+            badge: 'подзапросы',
+            theory: `
+                <h3>📚 Подзапросы</h3>
+                <p>Подзапрос — это <strong>запрос внутри другого запроса</strong>. Он выполняется первым, и его результат используется во внешнем запросе.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Сравнение с агрегатом</strong> — найти записи выше среднего</li>
+                    <li><strong>Проверка существования</strong> — EXISTS / NOT EXISTS</li>
+                    <li><strong>Вложенные условия</strong> — сложная логика, которую нельзя сделать через JOIN</li>
+                </ul>
+
+                <h4>💡 Пример — выше среднего:</h4>
+                <div class="example-box">SELECT * FROM transactions
+        WHERE amount > (SELECT AVG(amount) FROM transactions);</div>
+
+                <div class="important">💡 Подзапросы могут возвращать одно значение (скаляр), список значений (IN) или таблицу (FROM).</div>
+            `,
+            task: 'Найдите все покупки, сумма которых выше средней суммы всех покупок. Выведите все поля.',
+            hint: 'WHERE amount > (SELECT AVG(amount) FROM transactions)',
+            expected: 'SELECT * FROM transactions WHERE amount > (SELECT AVG(amount) FROM transactions);'
+        };
+
+        // ===== УРОК 20: EXISTS =====
+        LESSONS[19] = {
+            title: 'EXISTS — проверка существования',
+            badge: 'подзапросы',
+            theory: `
+                <h3>📚 EXISTS</h3>
+                <p><code>EXISTS</code> проверяет, есть ли <strong>хотя бы одна запись</strong> в подзапросе. Возвращает TRUE/FALSE.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Проверка на наличие</strong> — есть ли у пользователя покупки</li>
+                    <li><strong>Фильтрация по связанным данным</strong> — только те, у кого есть дочерние записи</li>
+                    <li><strong>Поиск "сирот"</strong> — записи без связей (NOT EXISTS)</li>
+                </ul>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT * FROM users u
+        WHERE EXISTS (SELECT 1 FROM transactions t
+                      WHERE t.user_id = u.user_id);</div>
+
+                <div class="important">💡 <code>EXISTS</code> работает быстро, потому что останавливается на первой найденной записи. <code>IN</code> ищет все значения.</div>
+            `,
+            task: 'Найдите всех пользователей, у которых есть хотя бы одна покупка. Выведите все поля пользователей.',
+            hint: 'WHERE EXISTS (SELECT 1 FROM transactions WHERE transactions.user_id = users.user_id)',
+            expected: 'SELECT * FROM users u WHERE EXISTS (SELECT 1 FROM transactions t WHERE t.user_id = u.user_id);'
+        };
+
+        // ===== УРОК 21: UNION =====
+        LESSONS[20] = {
+            title: 'UNION — объединение результатов',
+            badge: 'UNION',
+            theory: `
+                <h3>📚 UNION</h3>
+                <p><code>UNION</code> объединяет результаты двух запросов в один набор строк. <code>UNION ALL</code> не удаляет дубликаты.</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Объединение данных из разных таблиц</strong> — например, список всех имен</li>
+                    <li><strong>Сборка отчётов</strong> — итоги по разным измерениям</li>
+                    <li><strong>Создание справочников</strong> — уникальные значения из нескольких колонок</li>
+                </ul>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT поле FROM таблица1
+        UNION [ALL]
+        SELECT поле FROM таблица2;</div>
+
+                <h4>💡 Пример:</h4>
+                <div class="example-box">SELECT user_name FROM users
+        UNION
+        SELECT category FROM transactions;</div>
+
+                <div class="important">💡 <strong>Важно:</strong> У обоих запросов должно быть одинаковое количество полей и совместимые типы данных.</div>
+            `,
+            task: 'Объедините список всех имён пользователей (user_name) и список всех категорий (category). Удалите дубликаты.',
+            hint: 'SELECT user_name FROM users UNION SELECT category FROM transactions',
+            expected: 'SELECT user_name FROM users UNION SELECT category FROM transactions;'
+        };
+
+        // ===== УРОК 22: Сложный JOIN =====
+        LESSONS[21] = {
+            title: 'JOIN + GROUP BY + агрегация',
+            badge: 'сложные запросы',
+            theory: `
+                <h3>📚 Комбинирование JOIN и GROUP BY</h3>
+                <p>Часто нужно объединить таблицы, а затем сгруппировать результат для аналитики.</p>
+
+                <h4>💡 Пример — сумма покупок по пользователям с городами:</h4>
+                <div class="example-box">SELECT u.user_name, u.city,
+               SUM(t.amount) AS total_spent,
+               COUNT(t.trx_id) AS purchases
+        FROM users u
+        JOIN transactions t ON u.user_id = t.user_id
+        GROUP BY u.user_id, u.user_name, u.city
+        ORDER BY total_spent DESC;</div>
+
+                <div class="important">💡 Все поля в SELECT, кроме агрегатов, должны быть в GROUP BY.</div>
+            `,
+            task: 'Для каждого пользователя выведите: имя, город, общую сумму покупок и количество покупок.',
+            hint: 'JOIN users + GROUP BY user_id, user_name, city',
+            expected: 'SELECT u.user_name, u.city, SUM(t.amount) AS total_spent, COUNT(t.trx_id) AS purchases FROM users u JOIN transactions t ON u.user_id = t.user_id GROUP BY u.user_id, u.user_name, u.city ORDER BY total_spent DESC;'
+        };
+
+        // ===== УРОК 23: Множественные JOIN =====
+        LESSONS[22] = {
+            title: 'Три и более таблиц в JOIN',
+            badge: 'сложные запросы',
+            theory: `
+                <h3>📚 Множественные JOIN</h3>
+                <p>Можно соединять несколько таблиц последовательно.</p>
+
+                <h4>💡 Пример — все три таблицы:</h4>
+                <div class="example-box">SELECT u.user_name, t.amount, t.category, l.event_data
+        FROM users u
+        JOIN transactions t ON u.user_id = t.user_id
+        JOIN user_behavior_log l ON u.user_id = l.user_id;</div>
+
+                <div class="important">💡 <strong>Порядок имеет значение</strong> — сначала JOIN users и transactions, затем результат JOIN с user_behavior_log.</div>
+            `,
+            task: 'Соедините все три таблицы (users, transactions, user_behavior_log) и выведите: имя пользователя, сумму покупки, категорию и JSON-логи.',
+            hint: 'JOIN transactions ON ... JOIN user_behavior_log ON ...',
+            expected: 'SELECT u.user_name, t.amount, t.category, l.event_data FROM users u JOIN transactions t ON u.user_id = t.user_id JOIN user_behavior_log l ON u.user_id = l.user_id;'
+        };
+
+        // ===== УРОК 24: Подзапрос с IN =====
+        LESSONS[23] = {
+            title: 'IN — подзапрос со списком',
+            badge: 'подзапросы',
+            theory: `
+                <h3>📚 IN с подзапросом</h3>
+                <p><code>IN</code> проверяет, входит ли значение в список или результат подзапроса.</p>
+
+                <h4>💡 Пример — пользователи из Москвы и их покупки:</h4>
+                <div class="example-box">SELECT * FROM transactions
+        WHERE user_id IN (
+            SELECT user_id FROM users WHERE city = 'Moscow'
+        );</div>
+            `,
+            task: 'Найдите все покупки пользователей из города "Moscow".',
+            hint: 'WHERE user_id IN (SELECT user_id FROM users WHERE city = "Moscow")',
+            expected: "SELECT * FROM transactions WHERE user_id IN (SELECT user_id FROM users WHERE city = 'Moscow');"
+        };
+
+        // ===== УРОК 25: CASE — условная логика =====
+        LESSONS[24] = {
+            title: 'CASE — условные выражения',
+            badge: 'CASE',
+            theory: `
+                <h3>📚 CASE</h3>
+                <p><code>CASE</code> позволяет создавать <strong>условную логику</strong> прямо в SQL, как if-else в программировании.</p>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">SELECT
+               CASE
+                   WHEN условие1 THEN результат1
+                   WHEN условие2 THEN результат2
+                   ELSE результат_по_умолчанию
+               END AS новое_поле
+        FROM таблица;</div>
+
+                <h4>💡 Пример — категоризация покупок:</h4>
+                <div class="example-box">SELECT amount,
+               CASE
+                   WHEN amount < 100 THEN 'Маленький чек'
+                   WHEN amount BETWEEN 100 AND 500 THEN 'Средний чек'
+                   ELSE 'Крупный чек'
+               END AS check_size
+        FROM transactions;</div>
+            `,
+            task: 'Создайте новое поле "check_size": если сумма < 100 — "Small", если 100-500 — "Medium", если > 500 — "Large".',
+            hint: "CASE WHEN amount < 100 THEN 'Small' WHEN amount BETWEEN 100 AND 500 THEN 'Medium' ELSE 'Large' END",
+            expected: "SELECT amount, CASE WHEN amount < 100 THEN 'Small' WHEN amount BETWEEN 100 AND 500 THEN 'Medium' ELSE 'Large' END AS check_size FROM transactions;"
+        };
+
+        // ===== УРОК 26: Даты — год/месяц =====
+        LESSONS[25] = {
+            title: 'Работа с датами — год и месяц',
+            badge: 'даты',
+            theory: `
+                <h3>📚 Извлечение года и месяца</h3>
+                <p>В SQLite для работы с датами используются функции <code>strftime</code>.</p>
+
+                <h4>🧩 Основные форматы:</h4>
+                <ul>
+                    <li><code>strftime('%Y', дата)</code> — год (4 цифры)</li>
+                    <li><code>strftime('%m', дата)</code> — месяц (01-12)</li>
+                    <li><code>strftime('%d', дата)</code> — день (01-31)</li>
+                    <li><code>strftime('%Y-%m', дата)</code> — год-месяц для группировки</li>
+                </ul>
+
+                <h4>💡 Пример — покупки по месяцам:</h4>
+                <div class="example-box">SELECT strftime('%Y-%m', trx_date) AS month,
+               SUM(amount) AS revenue
+        FROM transactions
+        GROUP BY month
+        ORDER BY month;</div>
+            `,
+            task: 'Сгруппируйте покупки по месяцам и посчитайте выручку за каждый месяц. Выведите месяц (в формате ГГГГ-ММ) и сумму.',
+            hint: "strftime('%Y-%m', trx_date) AS month",
+            expected: "SELECT strftime('%Y-%m', trx_date) AS month, SUM(amount) AS revenue FROM transactions GROUP BY month ORDER BY month;"
+        };
+
+        // ===== УРОК 27: Оконные функции с датами =====
+        LESSONS[26] = {
+            title: 'Оконные функции + даты',
+            badge: 'оконные функции',
+            theory: `
+                <h3>📚 Оконные функции и даты</h3>
+                <p>Комбинация оконных функций и дат даёт мощные аналитические возможности.</p>
+
+                <h4>💡 Пример — накопительная сумма по месяцам:</h4>
+                <div class="example-box">WITH monthly AS (
+            SELECT strftime('%Y-%m', trx_date) AS month,
+                   SUM(amount) AS revenue
+            FROM transactions
+            GROUP BY month
+        )
+        SELECT month, revenue,
+               SUM(revenue) OVER(ORDER BY month) AS cum_revenue
+        FROM monthly;</div>
+            `,
+            task: 'Посчитайте накопительную выручку по месяцам. Выведите месяц, выручку за месяц и накопительную сумму.',
+            hint: 'Сначала GROUP BY по месяцам, затем оконная функция SUM() OVER(ORDER BY month)',
+            expected: 'WITH monthly AS (SELECT strftime("%Y-%m", trx_date) AS month, SUM(amount) AS revenue FROM transactions GROUP BY month) SELECT month, revenue, SUM(revenue) OVER(ORDER BY month) AS cum_revenue FROM monthly;'
+        };
+
+        // ===== УРОК 28: ROW_NUMBER =====
+        LESSONS[27] = {
+            title: 'ROW_NUMBER — нумерация строк',
+            badge: 'оконные функции',
+            theory: `
+                <h3>📚 ROW_NUMBER()</h3>
+                <p><code>ROW_NUMBER()</code> присваивает <strong>уникальный номер</strong> каждой строке внутри группы (начиная с 1).</p>
+
+                <h4>🎯 Когда использовать:</h4>
+                <ul>
+                    <li><strong>Нумерация событий</strong> — первая, вторая покупка</li>
+                    <li><strong>Дедупликация</strong> — оставить только первую запись</li>
+                    <li><strong>Пагинация</strong> — строки с 11 по 20</li>
+                </ul>
+
+                <h4>💡 Пример — нумерация покупок:</h4>
+                <div class="example-box">SELECT user_id, trx_date,
+               ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY trx_date) AS purchase_num
+        FROM transactions;</div>
+            `,
+            task: 'Для каждого пользователя пронумеруйте его покупки по времени (1, 2, 3...). Выведите user_id, trx_date и номер покупки.',
+            hint: 'ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY trx_date)',
+            expected: 'SELECT user_id, trx_date, ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY trx_date) AS purchase_num FROM transactions;'
+        };
+
+        // ===== УРОК 29: Медиана =====
+        LESSONS[28] = {
+            title: 'PERCENTILE_CONT — медиана',
+            badge: 'статистика',
+            theory: `
+                <h3>📚 Медиана и квантили</h3>
+                <p><code>PERCENTILE_CONT</code> вычисляет <strong>перцентили</strong> (медиана — это 50-й перцентиль).</p>
+
+                <h4>🧩 Синтаксис:</h4>
+                <div class="highlight-box">PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY поле)</div>
+
+                <h4>💡 Пример — медианный чек:</h4>
+                <div class="example-box">SELECT category,
+               PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY amount) AS median
+        FROM transactions
+        GROUP BY category;</div>
+
+                <div class="important">💡 <code>PERCENTILE_CONT</code> использует интерполяцию между ближайшими значениями. <code>PERCENTILE_DISC</code> возвращает ближайшее значение из данных.</div>
+            `,
+            task: 'Посчитайте медианную сумму чека для каждой категории.',
+            hint: 'PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY amount)',
+            expected: 'SELECT category, PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY amount) AS median FROM transactions GROUP BY category;'
+        };
+
+        // ===== УРОК 30: Финальный проект =====
+        LESSONS[29] = {
+            title: 'Финальный проект — полный аналитический отчёт',
+            badge: 'финал',
+            theory: `
+                <h3>🏁 Финальный проект</h3>
+                <p>Объедините всё, что выучили за курс!</p>
+
+                <h4>📋 Что нужно сделать:</h4>
+                <ul>
+                    <li><strong>JOIN</strong> — соединить users и transactions</li>
+                    <li><strong>GROUP BY</strong> — сгруппировать по пользователям</li>
+                    <li><strong>Агрегаты</strong> — SUM, COUNT, AVG</li>
+                    <li><strong>Оконные функции</strong> — найти топ-категорию для каждого пользователя</li>
+                    <li><strong>Подзапрос</strong> — для поиска топ-категории</li>
+                </ul>
+
+                <h4>💡 Финальный запрос:</h4>
+                <div class="example-box">SELECT u.user_name, u.city,
+               SUM(t.amount) AS total_spent,
+               COUNT(t.trx_id) AS purchases,
+               AVG(t.amount) AS avg_check,
+               (SELECT category
+                FROM transactions t2
+                WHERE t2.user_id = u.user_id
+                GROUP BY category
+                ORDER BY SUM(amount) DESC
+                LIMIT 1) AS top_category
+        FROM users u
+        JOIN transactions t ON u.user_id = t.user_id
+        GROUP BY u.user_id, u.user_name, u.city
+        ORDER BY total_spent DESC;</div>
+            `,
+            task: 'Создайте отчёт: для каждого пользователя выведите имя, город, общую сумму покупок, количество покупок, средний чек и категорию с максимальной суммой трат.',
+            hint: 'Используйте JOIN, GROUP BY и подзапрос для топ-категории',
+            expected: 'SELECT u.user_name, u.city, SUM(t.amount) AS total_spent, COUNT(t.trx_id) AS purchases, AVG(t.amount) AS avg_check, (SELECT category FROM transactions t2 WHERE t2.user_id = u.user_id GROUP BY category ORDER BY SUM(amount) DESC LIMIT 1) AS top_category FROM users u JOIN transactions t ON u.user_id = t.user_id GROUP BY u.user_id, u.user_name, u.city ORDER BY total_spent DESC;'
+        };
+
+        // ============================================================
+        // 2. НАВИГАЦИЯ
+        // ============================================================
+        let currentLesson = 0;
+        let db = null;
+        let isDBReady = false;
+
+        function renderLesson(index) {
+            const lesson = LESSONS[index];
+            if (!lesson) return;
+
+            const panel = document.getElementById('theoryPanel');
+            panel.innerHTML = `
+                <div class="sprint-header">
+                    <h2>${lesson.title}</h2>
+                    <span class="badge">${lesson.badge}</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: ${((index + 1) / LESSONS.length) * 100}%;"></div>
+                </div>
+                <div class="theory-block">${lesson.theory}</div>
+                <div class="task-block">
+                    <div class="task-title">🎯 Упражнение №${index + 1}</div>
+                    <div class="task-desc">${lesson.task}</div>
+                    <button class="hint-btn" onclick="toggleHint()">💡 Показать подсказку</button>
+                    <div class="hint-text" id="hintText">${lesson.hint}</div>
+                </div>
+                <div style="margin-top: 12px; font-size: 11px; color: #5a5a7a; border-top: 1px solid #1a1a2a; padding-top: 12px;">
+                    ⚡ Урок ${index + 1} из ${LESSONS.length}
+                </div>
+            `;
+
+            document.getElementById('lessonCounter').textContent = `${index + 1} / ${LESSONS.length}`;
+            document.getElementById('progressInfo').textContent = `Урок ${index + 1} из ${LESSONS.length}`;
+
+            document.getElementById('prevBtn').disabled = (index === 0);
+            document.getElementById('nextBtn').disabled = (index === LESSONS.length - 1);
+
+            // Очищаем редактор при переключении урока
+            document.getElementById('sqlEditor').value = '';
+            document.getElementById('outputArea').textContent = '📝 Введите SQL-запрос и нажмите "Выполнить".';
+            document.getElementById('outputArea').className = '';
+        }
+
+        function nextLesson() {
+            if (currentLesson < LESSONS.length - 1) {
+                currentLesson++;
+                renderLesson(currentLesson);
+            }
+        }
+
+        function prevLesson() {
+            if (currentLesson > 0) {
+                currentLesson--;
+                renderLesson(currentLesson);
+            }
+        }
+
+        function toggleHint() {
+            const hint = document.getElementById('hintText');
+            if (hint) {
+                hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        function clearEditor() {
+            document.getElementById('sqlEditor').value = '';
+            document.getElementById('outputArea').textContent = '🧹 Редактор очищен. Напишите свой запрос.';
+            document.getElementById('outputArea').className = '';
+        }
+
+        // ============================================================
+        // 3. БАЗА ДАННЫХ (SQLite)
+        // ============================================================
+        function initDatabase() {
+            const statusDot = document.getElementById('dbDot');
+            const statusText = document.getElementById('dbStatusText');
+
+            try {
+                // Загружаем SQL.js с правильным WASM
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js';
+                script.onload = function() {
+                    initSqlJs({
+                        locateFile: function(filename) {
+                            return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/' + filename;
+                        }
+                    }).then(function(SQL) {
+                        db = new SQL.Database();
+
+                        // Создаём таблицы
+                        db.run(`
+                            CREATE TABLE users (
+                                user_id INTEGER PRIMARY KEY,
+                                user_name TEXT,
+                                registration_date TEXT,
+                                city TEXT,
+                                is_active INTEGER
+                            );
+                            CREATE TABLE transactions (
+                                trx_id INTEGER PRIMARY KEY,
+                                user_id INTEGER,
+                                trx_date TEXT,
+                                amount REAL,
+                                category TEXT,
+                                device_type TEXT
+                            );
+                            CREATE TABLE user_behavior_log (
+                                log_id INTEGER PRIMARY KEY,
+                                user_id INTEGER,
+                                event_time TEXT,
+                                event_data TEXT
+                            );
+                        `);
+
+                        // Заполняем данными
+                        db.run(`
+                            INSERT INTO users (user_id, user_name, registration_date, city, is_active) VALUES
+                            (1, 'Alice', '2023-01-10', 'Moscow', 1),
+                            (2, 'Bob', '2023-05-20', 'SPb', 0),
+                            (3, 'Charlie', '2024-01-15', 'Kazan', 1),
+                            (4, 'Diana', '2022-11-01', 'Moscow', 1),
+                            (5, 'Eve', '2023-08-25', 'Novosibirsk', 1),
+                            (6, 'Frank', '2024-03-10', 'Moscow', 1),
+                            (7, 'Grace', '2023-12-01', 'SPb', 1);
+
+                            INSERT INTO transactions (trx_id, user_id, trx_date, amount, category, device_type) VALUES
+                            (1, 1, '2025-06-01 10:00:00', 150.50, 'Electronics', 'mobile'),
+                            (2, 1, '2025-06-02 14:30:00', 2000.00, 'Clothes', 'desktop'),
+                            (3, 2, '2025-06-03 09:15:00', 50.00, 'Books', 'mobile'),
+                            (4, 3, '2025-06-01 22:10:00', 750.00, 'Electronics', 'desktop'),
+                            (5, 3, '2025-06-04 11:20:00', 120.00, 'Books', 'mobile'),
+                            (6, 4, '2025-06-05 16:45:00', 3100.00, 'Furniture', 'desktop'),
+                            (7, 5, '2025-06-06 13:00:00', 80.00, 'Books', 'mobile'),
+                            (8, 1, '2025-06-07 09:00:00', 450.00, 'Electronics', 'desktop'),
+                            (9, 3, '2025-06-08 12:00:00', 200.00, 'Clothes', 'mobile'),
+                            (10, 4, '2025-06-09 18:00:00', 1200.00, 'Electronics', 'desktop'),
+                            (11, 6, '2025-06-10 10:30:00', 95.00, 'Books', 'mobile'),
+                            (12, 6, '2025-06-11 11:00:00', 500.00, 'Clothes', 'desktop'),
+                            (13, 7, '2025-06-12 09:00:00', 250.00, 'Electronics', 'mobile'),
+                            (14, 7, '2025-06-13 14:00:00', 300.00, 'Books', 'desktop');
+
+                            INSERT INTO user_behavior_log (log_id, user_id, event_time, event_data) VALUES
+                            (1, 1, '2025-06-01 09:55:00', '{"page": "/cart", "items": 3, "utm": "google"}'),
+                            (2, 3, '2025-06-04 11:15:00', '{"page": "/product/123", "items": 1, "utm": "direct"}'),
+                            (3, 4, '2025-06-05 16:40:00', '{"page": "/checkout", "items": 5, "utm": "email"}'),
+                            (4, 1, '2025-06-06 10:00:00', '{"page": "/cart", "items": 2, "utm": null}'),
+                            (5, 6, '2025-06-10 10:15:00', '{"page": "/", "items": 0, "utm": "organic"}'),
+                            (6, 7, '2025-06-12 08:50:00', '{"page": "/product/456", "items": 1, "utm": "google"}');
+                        `);
+
+                        isDBReady = true;
+                        statusDot.className = 'dot';
+                        statusText.textContent = 'Готова';
+                        document.getElementById('outputArea').textContent =
+                            '✅ База данных загружена! Таблицы: users, transactions, user_behavior_log.\n📝 Напишите SQL-запрос и нажмите "Выполнить".';
+                        document.getElementById('outputArea').className = 'success';
+
+                    }).catch(function(err) {
+                        statusDot.className = 'dot error';
+                        statusText.textContent = 'Ошибка';
+                        document.getElementById('outputArea').textContent = '❌ Ошибка загрузки SQLite: ' + err
+                            .message;
+                        document.getElementById('outputArea').className = 'error';
+                    });
+                };
+                script.onerror = function() {
+                    statusDot.className = 'dot error';
+                    statusText.textContent = 'Ошибка сети';
+                    document.getElementById('outputArea').textContent =
+                        '❌ Не удалось загрузить SQLite. Проверьте интернет-соединение.';
+                    document.getElementById('outputArea').className = 'error';
+                };
+                document.head.appendChild(script);
+
+            } catch (e) {
+                statusDot.className = 'dot error';
+                statusText.textContent = 'Ошибка';
+                document.getElementById('outputArea').textContent = '❌ ' + e.message;
+                document.getElementById('outputArea').className = 'error';
+            }
+        }
+
+        // ============================================================
+        // 4. ВЫПОЛНЕНИЕ ЗАПРОСОВ
+        // ============================================================
+        function runSQL() {
+            const editor = document.getElementById('sqlEditor');
+            const output = document.getElementById('outputArea');
+            const sql = editor.value.trim();
+
+            if (!isDBReady || !db) {
+                output.textContent = '⏳ База данных ещё не загружена. Подождите 3-5 секунд...';
+                output.className = 'error';
+                return;
+            }
+            if (!sql) {
+                output.textContent = '⚠️ Напишите SQL-запрос в редакторе.';
+                output.className = 'error';
+                return;
+            }
+
+            try {
+                const stmt = db.prepare(sql);
+                const columns = stmt.getColumnNames();
+                const results = [];
+
+                while (stmt.step()) {
+                    const row = stmt.getAsObject();
+                    results.push(row);
+                }
+                stmt.free();
+
+                if (results.length === 0) {
+                    output.textContent = '✅ Запрос выполнен успешно. Результатов нет (0 строк).';
+                    output.className = 'success';
+                } else {
+                    let text = '📊 Результат (' + results.length + ' строк):\n\n';
+                    const headers = Object.keys(results[0]);
+                    text += headers.join(' | ') + '\n';
+                    text += '—'.repeat(Math.min(text.length, 80)) + '\n';
+                    results.forEach(row => {
+                        const vals = headers.map(h => {
+                            let val = row[h];
+                            if (val === null || val === undefined) return 'NULL';
+                            if (typeof val === 'string' && val.length > 30) val = val.substring(0, 30) +
+                            '…';
+                            return String(val);
+                        });
+                        text += vals.join(' | ') + '\n';
+                    });
+                    output.textContent = text;
+                    output.className = 'success';
+                }
+            } catch (err) {
+                output.textContent = '❌ Ошибка SQL: ' + err.message;
+                output.className = 'error';
+            }
+        }
+
+        // ============================================================
+        // 5. ПРОВЕРКА ОТВЕТА
+        // ============================================================
+        function checkAnswer() {
+            const editor = document.getElementById('sqlEditor');
+            const output = document.getElementById('outputArea');
+            const userSQL = editor.value.trim().replace(/\s+/g, ' ');
+            const expected = LESSONS[currentLesson].expected.replace(/\s+/g, ' ');
+
+            if (!userSQL) {
+                output.textContent = '⚠️ Напишите ваш запрос в редакторе.';
+                output.className = 'error';
+                return;
+            }
+
+            // Сравниваем (упрощённо — убираем лишние пробелы и ; в конце)
+            const cleanUser = userSQL.replace(/;$/, '').toLowerCase();
+            const cleanExpected = expected.replace(/;$/, '').toLowerCase();
+
+            if (cleanUser === cleanExpected) {
+                output.textContent = '✅ Отлично! Ваш запрос верный! 🎉\n\n' + editor.value;
+                output.className = 'success';
+            } else {
+                output.textContent = '❌ Не совсем. Попробуйте ещё раз или посмотрите подсказку.\n\n' +
+                    'Ваш запрос:\n' + editor.value + '\n\n' +
+                    '💡 Проверьте:\n' +
+                    '- Правильные ли поля вы выбрали?\n' +
+                    '- Правильный ли синтаксис оконной функции?\n' +
+                    '- Не забыли ли GROUP BY или PARTITION BY?';
+                output.className = 'error';
+            }
+        }
+
+        // ============================================================
+        // 6. СБРОС БД
+        // ============================================================
+        function resetDB() {
+            if (db) {
+                db.close();
+                db = null;
+            }
+            isDBReady = false;
+            document.getElementById('dbDot').className = 'dot';
+            document.getElementById('dbStatusText').textContent = 'Перезагрузка...';
+            document.getElementById('outputArea').textContent = '🔄 Пересоздание базы данных...';
+            document.getElementById('outputArea').className = '';
+            initDatabase();
+        }
+
+        // ============================================================
+        // 7. ЗАПУСК
+        // ============================================================
+        window.onload = function() {
+            initDatabase();
+            renderLesson(0);
+        };
+
+        // Горячие клавиши
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                runSQL();
+            }
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
